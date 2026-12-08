@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: node --test
+        run: node --test tests/
+
+      - name: No dashes outside ASCII
+        run: |
+          if grep -rnP '\x{2013}|\x{2014}' --exclude-dir=.git .; then
+            echo "Found an en or em dash"; exit 1
+          fi

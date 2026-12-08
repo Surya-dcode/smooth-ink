@@ -1,0 +1,709 @@
+{
+  "chrome": "Chrome/158.0.8127.108",
+  "headless": true,
+  "os": "darwin arm64",
+  "cpu": "Apple M4",
+  "deviceScaleFactor": 2,
+  "penRateHz": 240,
+  "strokesPerConfig": 24,
+  "cpuThrottle": [
+    1,
+    4
+  ],
+  "sampleWords": 1200,
+  "support": {
+    "desynchronized": true,
+    "coalescedEvents": true,
+    "predictedEvents": true
+  },
+  "consoleErrors": [],
+  "framesAndLatency": [
+    {
+      "name": "all fixes on",
+      "throttle": 1,
+      "frames": {
+        "count": 758,
+        "mean": 16.665762532981578,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2901,
+        "mean": 31.850430824180492,
+        "p50": 27.300000095367068,
+        "p95": 70.99999985694922,
+        "p99": 114.39999985694885,
+        "max": 155.89999995231665
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 98.5,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "all fixes off",
+      "throttle": 1,
+      "frames": {
+        "count": 306,
+        "mean": 36.48872549019605,
+        "p50": 33.29999999999973,
+        "p95": 66.70000000000016,
+        "p99": 233.30000000000018,
+        "max": 300
+      },
+      "framesOver20ms": 172,
+      "latency": {
+        "count": 669,
+        "mean": 68.00239167498532,
+        "p50": 40.799999952316284,
+        "p95": 220.08000010490414,
+        "p99": 268.40000002861046,
+        "max": 301.4000001907348
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 27.875,
+        "coalesced": 27.875,
+        "committed": 27.875
+      }
+    },
+    {
+      "name": "all fixes off except fix 1",
+      "throttle": 1,
+      "frames": {
+        "count": 349,
+        "mean": 30.800888252148987,
+        "p50": 33.19999999999982,
+        "p95": 50,
+        "p99": 191.98000000000002,
+        "max": 283.39999999999964
+      },
+      "framesOver20ms": 176,
+      "latency": {
+        "count": 749,
+        "mean": 67.07129505938009,
+        "p50": 35.80000000000018,
+        "p95": 233.03999998092624,
+        "p99": 284.2359999542237,
+        "max": 362.2999999046324
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 31.208333333333332,
+        "coalesced": 31.208333333333332,
+        "committed": 31.208333333333332
+      }
+    },
+    {
+      "name": "coalesced events off",
+      "throttle": 1,
+      "frames": {
+        "count": 734,
+        "mean": 16.66559673024534,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2574,
+        "mean": 27.199650305282585,
+        "p50": 25.900000047683534,
+        "p95": 38.134999971389824,
+        "p99": 69.90000009536743,
+        "max": 175.9999999523161
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 107.375,
+        "coalesced": 107.375,
+        "committed": 65.58333333333333
+      }
+    },
+    {
+      "name": "predicted tail off",
+      "throttle": 1,
+      "frames": {
+        "count": 737,
+        "mean": 16.665497964721915,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2904,
+        "mean": 26.25168726017332,
+        "p50": 25.7999998092655,
+        "p95": 34.8849999523162,
+        "p99": 55.763999813556346,
+        "max": 97.79999995231628
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 113.95833333333333,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "live canvas off (SVG re-render)",
+      "throttle": 1,
+      "frames": {
+        "count": 586,
+        "mean": 20.759959044368635,
+        "p50": 16.699999999999818,
+        "p95": 33.399999999999864,
+        "p99": 33.400000000000546,
+        "max": 50
+      },
+      "framesOver20ms": 142,
+      "latency": {
+        "count": 2900,
+        "mean": 26.029965522996363,
+        "p50": 25.099999880790506,
+        "p95": 43.39999981403334,
+        "p99": 55.90099981164934,
+        "max": 83.7999998092655
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 27.791666666666668,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "per-frame batching off",
+      "throttle": 1,
+      "frames": {
+        "count": 738,
+        "mean": 16.66541463414639,
+        "p50": 16.699999999999818,
+        "p95": 16.7102000000001,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2904,
+        "mean": 26.02634296100346,
+        "p50": 26.200000095367386,
+        "p95": 36.19999999284723,
+        "p99": 43.69700009250656,
+        "max": 82.60000000000036
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 107.91666666666667,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "live canvas and batching off",
+      "throttle": 1,
+      "frames": {
+        "count": 164,
+        "mean": 33.53526829268295,
+        "p50": 33.30000000000018,
+        "p95": 50.10000000000029,
+        "p99": 166.63700000000017,
+        "max": 200
+      },
+      "framesOver20ms": 104,
+      "latency": {
+        "count": 2904,
+        "mean": 146.49793390387046,
+        "p50": 86.30000007152557,
+        "p95": 447.5200000071523,
+        "p99": 514.8939999999996,
+        "max": 540.8000000476841
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 28.625,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "animation pause off",
+      "throttle": 1,
+      "frames": {
+        "count": 728,
+        "mean": 16.665618131868218,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2904,
+        "mean": 25.2971074556024,
+        "p50": 25.299999904632614,
+        "p95": 33.20000010728834,
+        "p99": 36.499999904632205,
+        "max": 53.499999904632205
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 117.66666666666667,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "simplify off",
+      "throttle": 1,
+      "frames": {
+        "count": 727,
+        "mean": 16.66491334250353,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999272,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2904,
+        "mean": 26.451032977590334,
+        "p50": 25.500000047683784,
+        "p95": 34.784999864101465,
+        "p99": 72.09699999713887,
+        "max": 113.69999999999982
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 115.125,
+        "coalesced": 121,
+        "committed": 121
+      }
+    },
+    {
+      "name": "all fixes on",
+      "throttle": 4,
+      "frames": {
+        "count": 731,
+        "mean": 16.665655266757913,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2887,
+        "mean": 25.24766194788178,
+        "p50": 24.900000047683534,
+        "p95": 32.800000143050966,
+        "p99": 49.799999999999955,
+        "max": 105.59999999999991
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 75.875,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "all fixes off",
+      "throttle": 4,
+      "frames": {
+        "count": 88,
+        "mean": 114.38679545454546,
+        "p50": 150,
+        "p95": 216.69999999999982,
+        "p99": 260.8289999999998,
+        "max": 333.3000000000011
+      },
+      "framesOver20ms": 64,
+      "latency": {
+        "count": 205,
+        "mean": 162.37853664258623,
+        "p50": 147.90000009536743,
+        "p95": 278.1599999237063,
+        "p99": 608.2960000419627,
+        "max": 749.1999999046329
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 8.541666666666666,
+        "coalesced": 8.541666666666666,
+        "committed": 8.541666666666666
+      }
+    },
+    {
+      "name": "all fixes off except fix 1",
+      "throttle": 4,
+      "frames": {
+        "count": 95,
+        "mean": 117.18781052631587,
+        "p50": 150,
+        "p95": 233.33000000000015,
+        "p99": 266.6999999999999,
+        "max": 266.7000000000007
+      },
+      "framesOver20ms": 70,
+      "latency": {
+        "count": 212,
+        "mean": 142.95754728789592,
+        "p50": 148.60000014305115,
+        "p95": 243.0450001120567,
+        "p99": 276.29600013256027,
+        "max": 287.2000001907345
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 8.833333333333334,
+        "coalesced": 8.833333333333334,
+        "committed": 8.833333333333334
+      }
+    },
+    {
+      "name": "coalesced events off",
+      "throttle": 4,
+      "frames": {
+        "count": 724,
+        "mean": 16.666220994475157,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 1848,
+        "mean": 23.469859295567396,
+        "p50": 23.300000095367523,
+        "p95": 32.00000009536734,
+        "p99": 34.29999995517732,
+        "max": 39.89999990463275
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 77.375,
+        "coalesced": 77.375,
+        "committed": 66.20833333333333
+      }
+    },
+    {
+      "name": "predicted tail off",
+      "throttle": 4,
+      "frames": {
+        "count": 731,
+        "mean": 16.665447332421373,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 2894,
+        "mean": 25.46012436455496,
+        "p50": 25.200000095367614,
+        "p95": 33.60000003337878,
+        "p99": 42.69999991798394,
+        "max": 64
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 76.125,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "live canvas off (SVG re-render)",
+      "throttle": 4,
+      "frames": {
+        "count": 137,
+        "mean": 92.93646715328467,
+        "p50": 99.89999999999964,
+        "p95": 116.69999999999982,
+        "p99": 116.69999999999996,
+        "max": 133.30000000000018
+      },
+      "framesOver20ms": 137,
+      "latency": {
+        "count": 2904,
+        "mean": 134.3241046114077,
+        "p50": 133.69999999999982,
+        "p95": 188.19999989747996,
+        "p99": 203.7729999523161,
+        "max": 233.89999985694885
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 9.375,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "per-frame batching off",
+      "throttle": 4,
+      "frames": {
+        "count": 516,
+        "mean": 16.698383720930263,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999272,
+        "p99": 16.800000000000182,
+        "max": 33.30000000000018
+      },
+      "framesOver20ms": 1,
+      "latency": {
+        "count": 2057,
+        "mean": 25.153087023779925,
+        "p50": 25.099999952316466,
+        "p95": 35.599999952316466,
+        "p99": 44.52000005912786,
+        "max": 79.5999998569489
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 60.375,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "live canvas and batching off",
+      "throttle": 4,
+      "frames": {
+        "count": 67,
+        "mean": 95.26922388059704,
+        "p50": 83.20000000000005,
+        "p95": 223.3400000000001,
+        "p99": 323.2780000000007,
+        "max": 433.2999999999997
+      },
+      "framesOver20ms": 37,
+      "latency": {
+        "count": 1936,
+        "mean": 210.71570254076497,
+        "p50": 190.1000000476838,
+        "p95": 447.0000000715256,
+        "p99": 603.7500000953678,
+        "max": 684.8000000953675
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 6.958333333333333,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "animation pause off",
+      "throttle": 4,
+      "frames": {
+        "count": 481,
+        "mean": 16.804370062370072,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "p99": 16.800000000000182,
+        "max": 66.69999999999982
+      },
+      "framesOver20ms": 2,
+      "latency": {
+        "count": 1936,
+        "mean": 23.336983511073683,
+        "p50": 23.200000095367614,
+        "p95": 31.40000004768359,
+        "p99": 41.194999952316245,
+        "max": 85.10000004768335
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 54.291666666666664,
+        "coalesced": 121,
+        "committed": 69
+      }
+    },
+    {
+      "name": "simplify off",
+      "throttle": 4,
+      "frames": {
+        "count": 484,
+        "mean": 16.664971074380183,
+        "p50": 16.699999999999818,
+        "p95": 16.78499999999949,
+        "p99": 16.800000000000182,
+        "max": 16.800000000000182
+      },
+      "framesOver20ms": 0,
+      "latency": {
+        "count": 1928,
+        "mean": 24.451763582229628,
+        "p50": 24.650000047683534,
+        "p95": 32.16500003337863,
+        "p99": 33.97300002574921,
+        "max": 40.60000009536725
+      },
+      "strokes": 24,
+      "dropped": 0,
+      "cancelled": 0,
+      "perStroke": {
+        "raw": 70.29166666666667,
+        "coalesced": 121,
+        "committed": 121
+      }
+    }
+  ],
+  "drops": [
+    {
+      "name": "all fixes on",
+      "strokes": 10,
+      "dropped": 0,
+      "committedPoints": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "name": "all fixes off",
+      "strokes": 10,
+      "dropped": 0,
+      "committedPoints": [
+        10,
+        12,
+        11,
+        10,
+        12,
+        11,
+        11,
+        11,
+        13,
+        11
+      ]
+    },
+    {
+      "name": "all fixes on, simulated WebKit leave",
+      "strokes": 10,
+      "dropped": 0,
+      "committedPoints": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "name": "all fixes off, simulated WebKit leave",
+      "strokes": 10,
+      "dropped": 10,
+      "committedPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "only fix 1 off, simulated WebKit leave",
+      "strokes": 10,
+      "dropped": 10,
+      "committedPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "taps": [
+    {
+      "name": "dots on",
+      "taps": 10,
+      "visible": 10,
+      "example": {
+        "d": "M60,100l0.01,0",
+        "inkedPixels": 12
+      }
+    },
+    {
+      "name": "dots off",
+      "taps": 10,
+      "visible": 0,
+      "example": {
+        "d": "M60,100",
+        "inkedPixels": 0
+      }
+    }
+  ]
+}

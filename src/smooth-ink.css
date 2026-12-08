@@ -1,0 +1,51 @@
+/* smooth-ink surface styles. Load this next to smooth-ink.js. */
+
+.smooth-ink {
+  position: relative;
+  overflow: hidden;
+  /* The browser must not pan, zoom or select text when a finger or pen
+     goes down here; otherwise it takes the gesture and sends pointercancel. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Naive mode, for the demo only: let the browser pan on touch. */
+.smooth-ink[data-touch-scroll] {
+  touch-action: auto;
+}
+
+.smooth-ink__ink,
+.smooth-ink__live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Committed ink is never a pointer target. If a path can be hit, a pen-down
+   on old ink targets that path, and a re-render that replaces it can make
+   WebKit send pointerout / pointerleave for a pen that is still down. */
+.smooth-ink__ink,
+.smooth-ink__ink *,
+.smooth-ink__live {
+  pointer-events: none;
+}
+
+/* Naive mode, for the demo only: committed paths are hit-testable. */
+.smooth-ink[data-ink-hit] .smooth-ink__ink path {
+  pointer-events: visiblePainted;
+}
+
+/* While a stroke is in progress (and briefly after), pause every CSS
+   animation on the page. An infinite animation elsewhere, such as a
+   pulsing badge, can make the browser repaint every frame while you write.
+   Add .ink-keep-animating to an element that must keep moving; its
+   children keep moving too. */
+html[data-inking] *:not(.ink-keep-animating, .ink-keep-animating *),
+html[data-inking] *:not(.ink-keep-animating, .ink-keep-animating *)::before,
+html[data-inking] *:not(.ink-keep-animating, .ink-keep-animating *)::after {
+  animation-play-state: paused !important;
+}

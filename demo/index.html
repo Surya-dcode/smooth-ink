@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>smooth-ink notepad</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../src/smooth-ink.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>smooth-ink <span class="badge pulse" title="An infinite CSS animation, to show fix 4">Live</span></h1>
+      <p class="lede">
+        Write with a pen, a finger or the mouse. Switch fixes off on the right to see what each one guards against.
+        The meter updates when a stroke ends.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="pad-col">
+        <div class="toolbar">
+          <button type="button" id="clear">Clear</button>
+          <label>Sample ink
+            <select id="seed">
+              <option value="0">none</option>
+              <option value="100">100 words</option>
+              <option value="400" selected>400 words</option>
+              <option value="1200">1200 words</option>
+            </select>
+          </label>
+          <button type="button" id="export">Save SVG</button>
+          <span class="sync ink-keep-animating" title="Opted out with .ink-keep-animating"><i></i> autosave</span>
+        </div>
+        <div id="pad" class="paper" aria-label="Notepad"></div>
+      </section>
+
+      <aside class="side">
+        <fieldset id="fixes">
+          <legend>Fixes</legend>
+          <label><input type="checkbox" data-fix="capture" checked /> 1. Capture the pointer, ink is not a target, end only on up/cancel</label>
+          <label><input type="checkbox" data-fix="dots" checked /> 2. Draw taps as dots</label>
+          <label><input type="checkbox" data-fix="coalesced" checked /> 3a. Coalesced events</label>
+          <label><input type="checkbox" data-fix="predicted" checked /> 3b. Predicted tail</label>
+          <label><input type="checkbox" data-fix="liveLayer" checked /> 3c. Live stroke on its own canvas</label>
+          <label><input type="checkbox" data-fix="rafBatch" checked /> 3d. Draw once per frame</label>
+          <label><input type="checkbox" data-fix="touchAction" checked /> 3e. touch-action: none</label>
+          <label><input type="checkbox" data-fix="pauseAnimations" checked /> 4. Pause page animations while writing</label>
+          <label><input type="checkbox" data-fix="smooth" checked /> 5a. Quadratic smoothing</label>
+          <label><input type="checkbox" data-fix="simplify" checked /> 5b. Simplify on commit</label>
+          <label><input type="checkbox" data-fix="pressure" /> 5c. Pen pressure sets width</label>
+          <div class="row">
+            <button type="button" id="all-on">All on</button>
+            <button type="button" id="all-off">All off</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Demo only</legend>
+          <label>
+            <input type="checkbox" id="simulate-webkit" />
+            Simulate the WebKit pen-down leave
+          </label>
+          <p class="hint">
+            When a stroke starts on a hit-testable ink path, fire pointerout and pointerleave with relatedTarget null,
+            as WebKit can after a re-render. Desktop browsers do not send these on their own.
+          </p>
+        </fieldset>
+
+        <section class="meter" aria-live="polite">
+          <h2>Meter <button type="button" id="reset" class="small">Reset</button></h2>
+          <table>
+            <tbody>
+              <tr><th>Frame ms, p50 / p95 / p99</th><td id="m-frames">-</td></tr>
+              <tr><th>Frames over 20 ms</th><td id="m-long">-</td></tr>
+              <tr><th>Input to paint ms (est.), p50 / p95</th><td id="m-latency">-</td></tr>
+              <tr><th>Points, last stroke<br /><small>raw / coalesced / kept</small></th><td id="m-points">-</td></tr>
+              <tr><th>Points, average</th><td id="m-avg">-</td></tr>
+              <tr><th>Strokes / dropped / cancelled</th><td id="m-strokes">-</td></tr>
+              <tr><td colspan="2" id="m-support" class="support">-</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="notes">
+          <h2><span class="blink">Notes</span></h2>
+          <ul id="notes"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

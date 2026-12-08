@@ -1,0 +1,247 @@
+:root {
+  --bg: #f4f1ea;
+  --panel: #ffffff;
+  --ink: #1d2433;
+  --muted: #5d6470;
+  --line: #d9d3c4;
+  --rule: #cfe0ef;
+  --accent: #b4441f;
+  --ok: #2c7a4b;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.top {
+  padding: 16px 20px 4px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lede {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* An infinite animation that repaints (box-shadow is not composited). */
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.pulse {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(180, 68, 31, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(180, 68, 31, 0);
+  }
+}
+
+.blink {
+  animation: blink 1s steps(2, start) infinite;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+@keyframes blink {
+  0% {
+    background: #fff2a8;
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.sync {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sync i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--ok);
+  border-right-color: transparent;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  padding: 12px 20px 24px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 16px 24px;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+button,
+select {
+  font: inherit;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button.small {
+  font-size: 12px;
+  padding: 1px 8px;
+}
+
+.paper {
+  height: min(70vh, 640px);
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fffdf7;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  background-position: 0 24px;
+  cursor: crosshair;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+fieldset,
+.meter,
+.notes {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 12px;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+fieldset label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+  padding: 2px 0;
+}
+
+fieldset input {
+  margin-top: 3px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.meter table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.meter th {
+  text-align: left;
+  font-weight: normal;
+  color: var(--muted);
+  padding: 3px 8px 3px 0;
+}
+
+.meter td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.meter td.support {
+  text-align: left;
+  white-space: normal;
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 6px;
+}
+
+.meter small {
+  font-size: 11px;
+}
+
+.meter td.bad {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.notes ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}

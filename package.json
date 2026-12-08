@@ -1,0 +1,16 @@
+{
+  "name": "smooth-ink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Low-latency pen, finger and mouse ink for the web. No dependencies, no build step.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node bench/serve.mjs",
+    "bench": "node --experimental-websocket bench/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
