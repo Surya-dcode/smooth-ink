@@ -1,7 +1,11 @@
 # smooth-ink
 
-Pen, finger and mouse ink for the web that keeps every stroke and stays
-close to 60 fps on a busy page. It is a few small ES modules and one CSS
+The obvious way to draw on a web page loses strokes, drops taps and lags
+behind the pen, and it is at its worst on an iPad with Apple Pencil, where
+people actually write. smooth-ink is pen, finger and mouse ink for the web
+that keeps every stroke and stays close to 60 fps on a busy page.
+
+It is a few small ES modules and one CSS
 file, with no dependencies and no build step. The repo includes a notepad
 demo where each fix can be switched off, so you can see the bug it guards
 against, and an on-page meter for frame time, input latency, points per
@@ -13,8 +17,7 @@ stroke and dropped strokes.
 
 Drawing on a web page looks easy: listen for `pointerdown`, `pointermove`
 and `pointerup`, push points into an array, render a `<path>`. That first
-version breaks in several ways, and most of them show up worst on an iPad
-with Apple Pencil, where people actually write.
+version breaks in five ways, and most of them are worst on an iPad.
 
 1. **Strokes that start on existing ink disappear.** If committed ink is
    SVG paths that can receive pointer events, a pen-down on an old path
@@ -95,15 +98,15 @@ The surface is a container with two layers:
    the document) between every stroke. Put `.ink-keep-animating` on an
    element that has to keep moving; its children keep moving too.
 5. **Smoothing and size.**
-   - Quadratic midpoint smoothing for display: each sample is the control
+   - Display uses quadratic midpoint smoothing: each sample is the control
      point of a curve between the midpoints on either side of it. The
      curve starts and ends on the real endpoints and does not overshoot on
      sharp turns the way a Catmull-Rom spline can.
-   - Ramer-Douglas-Peucker on commit, with the tolerance in CSS pixels
-     (0.4 by default). Distance is measured to the segment rather than the
+   - On commit, Ramer-Douglas-Peucker simplifies the stroke to a tolerance
+     given in CSS pixels (0.4 by default). Distance is measured to the segment rather than the
      infinite line, so a stroke that doubles back keeps its turning point.
      The implementation is iterative.
-   - Optional pressure to width for pens. Each point is pushed out along
+   - Pens can optionally map pressure to width. Each point is pushed out along
      the normal by half its width and the outline is filled, with round
      caps. A mouse reports a constant 0.5 and touch reports 0 or a rough
      force, so both get the base width.
@@ -115,7 +118,7 @@ to the DOM.
 
 ## Quick start
 
-Requires Node 20 or later, only to serve the files and run the tests.
+Node 20 or later is needed only to serve the files and run the tests.
 
 ```sh
 npm run serve            # or: node bench/serve.mjs 8080
@@ -199,7 +202,7 @@ not an absolute number. It does not credit the predicted tail.
 | Per-frame batching off (live canvas on) | 4x | 16.7 / 16.8 / 16.8 | 1 of 516 | 25.1 / 35.6 | 60.4 / 121.0 / 69.0 |
 | Coalesced events off | 4x | 16.7 / 16.7 / 16.8 | 0 of 724 | 23.3 / 32.0 | 77.4 / 77.4 / 66.2 |
 
-What the numbers say:
+What the numbers show:
 
 - With every fix on, frames stayed at 16.7 ms with none over 20 ms, at 1x
   and at 4x, on a page with 1200 words of ink.
@@ -247,10 +250,10 @@ every stroke ended at pen-down with one point. With fix 1 on, the pen
 never targets a path, so the simulation had nothing to fire on; the unit
 tests cover the state machine ignoring the leave if it arrives anyway.
 
-Ten single taps were each drawn into a scratch canvas with their own
-width and round caps, counting inked pixels: with dots on, 10 of 10 were
-visible (`M60,100l0.01,0`, 12 pixels at width 2.5); with dots off, 0 of
-10 (`M60,100`, 0 pixels).
+Ten single taps were each drawn into a scratch canvas at their own width
+with round caps, and the inked pixels were counted. With dots on, 10 of 10
+were visible (`M60,100l0.01,0`, 12 pixels at width 2.5); with dots off,
+0 of 10 were (`M60,100`, 0 pixels).
 
 To reproduce:
 
@@ -270,7 +273,8 @@ the run.
 node --test tests/
 ```
 
-55 tests, no packages, Node 20 or later. They cover:
+There are 55 tests. They need no packages, only Node 20 or later, and
+cover:
 
 - `strokePath`: exact output for 2, 3 and 4 points, the dot for one point
   and for a cluster of near-identical points, the bare `M x,y` with dots
@@ -327,12 +331,13 @@ docs/                 bench-results.json, demo.png
 - **Not measured on an iPad.** The WebKit `pointerleave` at pen-down and
   the repaint cost of infinite CSS animations are the two problems this
   code is built around, and neither can be reproduced in desktop Chrome.
-  For the first, the code removes the trigger (ink is never a target, the
-  pointer is captured) and also ignores the event if it arrives. The
-  benchmark checks the first half against a simulated event sequence and
-  the unit tests check the second; neither is WebKit itself. For the second, it pauses animations during
-  writing; whether that recovers frames on a given iPad has not been
-  measured here.
+  For the pen-down leave, the code removes the trigger (ink is never a
+  target, the pointer is captured) and also ignores the event if it
+  arrives. The benchmark checks the trigger removal against a simulated
+  event sequence and the unit tests check that the event is ignored;
+  neither is WebKit itself. For the animations, the code pauses them
+  during writing; whether that recovers frames on a given iPad has not
+  been measured here.
 - **The latency number is an estimate** from `requestAnimationFrame`
   timing. It does not see the compositor or the display, so a real
   measurement (a high-speed camera, or a pen robot) will be higher.
